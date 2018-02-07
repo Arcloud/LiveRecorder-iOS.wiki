@@ -1,7 +1,7 @@
 #### 1. 推流失败是否会自动重连？
 推流过程区分自动重连和强制重连1.在启动推流前，调用`MediaPublisher_OpenAutoConnect`，默认三次重试，每次间隔500ms，仍然失败会通过`PFNPUBLISHSTATECALLBACK`返回错误给调用者2.收到`PFNPUBLISHSTATECALLBACK`返回socket的错误后，可以调用`MediaPublisher_ForceReConnect`来尝试强制重连，其他错误建议直接停止录制。具体请参考testbed
 #### 2. 是否支持更多自定义分辨率？
-支持，通过`MediaPublisher_SetVideoInfo`和`MediaPublisher_SetClipInfo`设置结构体`CLIPINFO`的参数`lWidth `和`lHeight`，结构体`VIDEOINFO`的参数`lPicWidth`和`lPicHeight`为自定义的分辨率即可，为了保证观看端不变形，请保证`openPrew`传入的`view`宽高比和该自定义分辨率宽高比一致，为了保证成像质量，请保证`openCamera`传入`sessionPreset`比自定义分辨率更高的录制分辨率，例如：录制分辨率1280x720，`view`的宽高1920x1080，`VIDEOINFO`和`CLIPINFO`的宽高800x450，由于都是16：9的分辨率并且是720p预览分辨率，所以能保证成像质量和不变形，具体请参考`ArcVideo_LiveRecorder_SDK_v1.0_API_Reference_for_iOS_chs文档`的`MediaPublisher_SetVideoInfo`注释和`Appendix B:     推流编码分辨率码率对照表
+支持，通过`MediaPublisher_SetVideoInfo`和`MediaPublisher_SetClipInfo`设置结构体CLIPINFO的参数lWidth和lHeight，结构体VIDEOINFO的参数lPicWidth和lPicHeight为自定义的分辨率即可，为了保证观看端不变形，请保证openPrew传入的view宽高比和该自定义分辨率宽高比一致，为了保证成像质量，请保证openCamera传入sessionPreset比自定义分辨率更高的录制分辨率，例如：录制分辨率1280x720，view的宽高1920x1080，VIDEOINFO和CLIPINFO的宽高800x450，由于都是16：9的分辨率并且是720p预览分辨率，所以能保证成像质量和不变形，具体请参考`ArcVideo_LiveRecorder_SDK_v1.0_API_Reference_for_iOS_chs文档`的`MediaPublisher_SetVideoInfo`注释和Appendix B:     推流编码分辨率码率对照表
 #### 3. 是否支持软件编码？
 目前不支持软件编码，后续会增加该功能。
 #### 4. 录制时是否可以切换分辨率或者更改横竖屏？
