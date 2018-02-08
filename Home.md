@@ -16,14 +16,14 @@
 - 支持闪光灯操作
 - 支持数据源回调接口，外部可自定义滤镜特效。
 ### 2.快速集成
-2.1 首先需要开发者或公司在当虹云后台进行注册账号，然后按照指定的方式获取AccessKey/Secret；
+#### 2.1 首先需要开发者或公司在当虹云后台进行注册账号，然后按照指定的方式获取AccessKey/Secret；
 
-2.2 lib库
+#### 2.2 lib库
 
 - 注意库的编译顺序：请保证调用的工程里面，`Build Phases -> link binarywith libraries`下面，`libArcSoftSpotlight.a`在`libARCPlayerRecoderBeauty.a`上面。
 - 集成的工程需要添加库：`libstdc++,libresolv,videotoolbox,audiotoolbox,opengles,quartzcore,coregraphics`
 
-2.3 主要代码集成方法
+#### 2.3 主要代码集成方法
 
 2.3.1初始化摄像头
 
